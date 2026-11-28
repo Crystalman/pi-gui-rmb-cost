@@ -1,12 +1,14 @@
 # Pi-gui 人民币费用
 
+简体中文 · [English](README.en.md)
+
 在 Pi-gui 工作台查看 **DeepSeek 直连请求的人民币费用**。模型切换时更新当前费率，流式请求结束后记录用量。费用按中国标准时间的峰谷档计算，并按缓存命中、缓存未命中和输出分开统计。
 
 已验证 Windows 版 Pi-gui **1.0.1**。支持 `openai-completions` 接口的 DeepSeek 官方直连 Flash 和 V4 Pro。给 Flash 配置多个上下文长度时，各档按同一个官方模型计价。
 
 ## 安装
 
-1. 下载 GitHub **Releases** 中的 `pi-gui-rmb-cost-1.0.0.zip`。
+1. [下载 Windows 安装包 `pi-gui-rmb-cost-1.0.0.zip`](https://github.com/Crystalman/pi-gui-rmb-cost/releases/download/v1.0.0/pi-gui-rmb-cost-1.0.0.zip)。
 2. 退出 Pi-gui，把压缩包里的 `rmb-cost` 文件夹解压到 Pi 的 agent 配置目录。Windows 默认目录为 `%USERPROFILE%\.pi\agent`。如果你指定了 `PI_CODING_AGENT_DIR` 或迁移了配置，就使用 Pi-gui 实际加载的目录。
 3. 备份同一目录下的 `settings.json`。在现有 `extensions` 数组末尾追加 `rmb-cost/index.ts` 的绝对路径。如果没有 `extensions` 字段，添加该字段。保留自己的其他设置。
 
