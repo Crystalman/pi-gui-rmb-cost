@@ -1,12 +1,29 @@
-# Pi-gui 人民币费用
+# Pi-gui DeepSeek 人民币费用
 
-简体中文 · [English](README.en.md) · [上游参考与致谢](#上游参考与致谢)
+简体中文 · [English](README.en.md) · [AI 许愿安装](#用-ai-许愿安装) · [手动安装](#手动安装) · [上游参考与致谢](#上游参考与致谢)
 
 在 Pi-gui 工作台查看 **DeepSeek 直连请求的人民币费用**。模型切换时更新当前费率，流式请求结束后记录用量。费用按中国标准时间的峰谷档计算，并按缓存命中、缓存未命中和输出分开统计。
 
 已验证 Windows 版 Pi-gui **1.0.1**。支持 `openai-completions` 接口的 DeepSeek 官方直连 Flash 和 V4 Pro。给 Flash 配置多个上下文长度时，各档按同一个官方模型计价。
 
-## 安装
+## 用 AI 许愿安装
+
+![AI 安装提示：复制提示词、确认安装目录、重启 Pi-gui，在工作台打开人民币费用](docs/ai-install-zh.png)
+
+在 Windows 上，把下面的整段提示词复制到 **Codex 或其他能操作本机文件的 AI 助手**。如果助手只能聊天，可以直接按[手动安装](#手动安装)操作。
+
+```text
+帮我在这台 Windows 电脑安装 Pi-gui DeepSeek 人民币费用扩展。
+从 https://github.com/Crystalman/pi-gui-rmb-cost/releases/tag/v1.0.0 下载 pi-gui-rmb-cost-1.0.0.zip。
+找出 Pi-gui 实际加载的 Pi agent 配置目录。如果有多个目录且无法确认，请先问我。
+解压 rmb-cost 到该目录。修改前备份 settings.json，保留现有设置，只在 extensions 数组中追加一次 rmb-cost/index.ts 的绝对路径。保留已有的 rmb-cost-data 账本。
+验证 index.ts、dist/desktop.js 和扩展注册项，并告诉我安装目录和备份路径。安装无需提供 API Key，也请不要发起付费模型请求。
+完成后告诉我如何重启 Pi-gui，并在工作台打开「人民币费用」。
+```
+
+安装后重启 Pi-gui，打开任意线程，按 **`Ctrl+Alt+B` → `+` →「人民币费用」**。能看到标签页即可确认扩展加载成功。
+
+## 手动安装
 
 1. [下载 Windows 安装包 `pi-gui-rmb-cost-1.0.0.zip`](https://github.com/Crystalman/pi-gui-rmb-cost/releases/download/v1.0.0/pi-gui-rmb-cost-1.0.0.zip)。
 2. 退出 Pi-gui，把压缩包里的 `rmb-cost` 文件夹解压到 Pi 的 agent 配置目录。Windows 默认目录为 `%USERPROFILE%\.pi\agent`。如果你指定了 `PI_CODING_AGENT_DIR` 或迁移了配置，就使用 Pi-gui 实际加载的目录。
@@ -50,6 +67,8 @@
 - **把核对费用需要的信息放进同一标签页。** 显示上一笔、线程累计、当前档位、下次峰谷切换时间，以及按模型和缓存类型拆分的明细。直接通过 Pi 的模型注册表取得现有凭据查询官方余额。连续请求结束后合并刷新余额，并保留账户原币种。
 
 感谢 @minghinmatthewlam 和 Pi-gui 贡献者提供桌面扩展机制及示例，感谢 @lroolle 和 @dshworks 的贡献者公开逐笔计费设计，感谢 @earendil-works 的 Chord 团队，以及 @NateScarlet 和 `holiday-cn` 的贡献者维护节假日数据。
+
+AI 许愿安装的写法参考了 @l1amyi 在 [dsh_token_stats](https://github.com/l1amyi/dsh_token_stats#install-dynamic-plugin-form-current) 中让 AI 根据仓库链接安装扩展的做法。本项目的提示词针对 Windows 上的 Pi-gui，使用已经构建好的 Release 安装包。
 
 ## 数据、升级和卸载
 

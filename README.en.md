@@ -1,12 +1,29 @@
-# Pi-gui RMB Cost
+# DeepSeek Cost Meter for Pi-gui
 
-[简体中文](README.md) · English · [Credits and upstream references](#credits-and-upstream-references)
+[简体中文](README.md) · English · [Install with AI](#install-with-ai) · [Manual installation](#manual-installation) · [Credits and upstream references](#credits-and-upstream-references)
 
 Track the **estimated cost of direct DeepSeek requests in Chinese yuan (CNY)** in the Pi-gui workbench. The panel updates the displayed rates when you switch models and records usage when a streaming request finishes. It uses Beijing time to select peak or off-peak rates and shows separate costs for cache hits, cache misses, and output tokens.
 
 Tested with Pi-gui **1.0.1** on Windows. Supports DeepSeek Flash and V4 Pro through the official API using Pi's `openai-completions` provider. Flash configurations with different context window sizes use the same official Flash rates.
 
-## Install
+## Install with AI
+
+![AI installation tips: copy the prompt, confirm the folder, restart Pi-gui, and open the RMB Cost tab](docs/ai-install-en.png)
+
+On Windows, copy the complete prompt below into **Codex or another AI assistant with access to your local files**. If your assistant can only chat, follow the [manual installation](#manual-installation) steps.
+
+```text
+Install the DeepSeek Cost Meter for Pi-gui on this Windows computer.
+Download pi-gui-rmb-cost-1.0.0.zip from https://github.com/Crystalman/pi-gui-rmb-cost/releases/tag/v1.0.0.
+Find the Pi agent configuration directory that Pi-gui actually loads. If more than one directory matches and you cannot tell which is active, ask me first.
+Extract rmb-cost into that directory. Back up settings.json before editing. Preserve the existing settings and append the absolute path to rmb-cost/index.ts to the extensions array only once. Keep any existing rmb-cost-data ledger.
+Check that index.ts, dist/desktop.js, and the extension entry are present. Tell me the install and backup paths. Installation needs no API key. Please do not send a paid model request.
+Tell me how to restart Pi-gui and open the 人民币费用 tab in the workbench.
+```
+
+After installation, restart Pi-gui, open any thread, and press **`Ctrl+Alt+B` → `+` → 人民币费用** (RMB Cost). Opening the tab confirms the extension loaded.
+
+## Manual installation
 
 1. [Download the Windows package `pi-gui-rmb-cost-1.0.0.zip`](https://github.com/Crystalman/pi-gui-rmb-cost/releases/download/v1.0.0/pi-gui-rmb-cost-1.0.0.zip).
 2. Quit Pi-gui and extract the `rmb-cost` folder into your Pi agent configuration directory. The default Windows directory is `%USERPROFILE%\.pi\agent`. If you use `PI_CODING_AGENT_DIR` or moved your configuration, use the directory Pi-gui currently loads.
@@ -50,6 +67,8 @@ The panel uses the DeepSeek credentials already configured in Pi's model registr
 - **Put cost details and balance in one tab.** See the last request, thread total, current tariff, next transition, and the breakdown by model and token bucket. The extension uses Pi's model registry to look up existing credentials for the official balance API, coalesces refreshes after a batch of requests, and displays the account's original currency.
 
 Thanks to @minghinmatthewlam and the Pi-gui contributors for the desktop extension system and examples, @lroolle and the @dshworks contributors for publishing their per-request billing design, the Chord team at @earendil-works, and @NateScarlet and the `holiday-cn` contributors for maintaining the holiday data.
+
+The AI installation prompt takes inspiration from @l1amyi's [dsh_token_stats](https://github.com/l1amyi/dsh_token_stats#install-dynamic-plugin-form-current) instructions for handing a repository link to an AI agent. This version uses the prebuilt release ZIP and targets Pi-gui on Windows.
 
 ## Data, updates, and removal
 
