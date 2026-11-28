@@ -1,0 +1,15 @@
+{
+  "name": "local-pi-rmb-cost",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild desktop.mjs --bundle --platform=browser --target=es2022 --format=esm --outfile=dist/desktop.js",
+    "test": "node --disable-warning=ExperimentalWarning --test"
+  },
+  "devDependencies": {
+    "@earendil-works/chord": "0.87.1",
+    "esbuild": "0.28.2"
+  }
+}

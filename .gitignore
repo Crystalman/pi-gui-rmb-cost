@@ -1,0 +1,15 @@
+/node_modules/
+/dist/
+/.validation-*/
+/test/.fixture-*/
+/.release-tools/
+/release/
+/验收.md
+/.env
+/.env.*
+/auth.json
+/models.json
+/settings.json
+/rmb-cost-data/
+*.sqlite
+*.sqlite-*
