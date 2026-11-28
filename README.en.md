@@ -1,6 +1,6 @@
 # Pi-gui RMB Cost
 
-[简体中文](README.md) · English
+[简体中文](README.md) · English · [Credits and upstream references](#credits-and-upstream-references)
 
 Track the **estimated cost of direct DeepSeek requests in Chinese yuan (CNY)** in the Pi-gui workbench. The panel updates the displayed rates when you switch models and records usage when a streaming request finishes. It uses Beijing time to select peak or off-peak rates and shows separate costs for cache hits, cache misses, and output tokens.
 
@@ -30,6 +30,26 @@ The panel uses the DeepSeek credentials already configured in Pi's model registr
 - **Additional usage.** The ledger includes reported usage for context compaction, branch summaries, and cache warming when it can attribute the requests. It marks usage with missing billing information as pending. Pi-gui's automatic thread titles, requests invisible to the extension, and external tool calls can incur additional charges.
 
 [DeepSeek CNY pricing](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) · [DeepSeek balance API](https://api-docs.deepseek.com/api/get-user-balance/) · [China public holiday calendar](https://github.com/NateScarlet/holiday-cn)
+
+## Credits and upstream references
+
+### Projects this extension draws on
+
+| Upstream project | What we used or learned from it | How this extension applies it |
+| --- | --- | --- |
+| [Pi-gui v1.0.1 desktop extension examples](https://github.com/minghinmatthewlam/pi-gui/tree/v1.0.1/examples/desktop-extensions), including [PR Review](https://github.com/minghinmatthewlam/pi-gui/tree/v1.0.1/examples/desktop-extensions/pr-review) and [Test Runs](https://github.com/minghinmatthewlam/pi-gui/tree/v1.0.1/examples/desktop-extensions/test-runs) | Workbench registration through `registerDesktopView`, a separately built frontend, and state synchronization over Chord. | The cost panel opens as a workbench tab in the same window. Desktop integration lives in a separate module, and `/rmb-cost` can still read the local ledger if a Pi-gui upgrade changes the workbench interface. |
+| Pi-gui [Usage](https://github.com/minghinmatthewlam/pi-gui/tree/main/examples/desktop-extensions/usage) and [Trace](https://github.com/minghinmatthewlam/pi-gui/tree/main/examples/desktop-extensions/trace) | Usage demonstrates thread totals and auxiliary usage. Trace demonstrates observing model calls through Pi extension events. Both landed on upstream `main` in [the example extensions PR](https://github.com/minghinmatthewlam/pi-gui/pull/225). | The ledger records individual requests from installation onward and stores billing metadata. It uses available response identifiers to deduplicate entries, retains a thread's ledger across branch switches and restarts, and includes attributable compaction, branch-summary, and cache-warming usage. |
+| [dsh-meter's per-request billing design](https://github.com/dshworks/dsh-meter#how-the-money-is-counted) | This extension for DeepSeek Harness illustrates selecting a tariff at dispatch time and pricing final usage in separate buckets for cache misses, cache hits, and output. | The billing implementation uses Pi's own events and usage fields. It maps Flash configurations with different context windows to one official rate and prices Pro separately. Retries and aggregated usage that cross a rate boundary are marked pending when they cannot be attributed to a single rate. |
+| [Chord](https://github.com/earendil-works/pi/tree/main/packages/chord) | A direct dependency for communication between the workbench frontend and the extension backend. | The frontend bundles `@earendil-works/chord` 0.87.1 and the backend uses the host's Chord installation. The release package includes the [third-party notice](THIRD_PARTY_NOTICES.md). |
+| [holiday-cn](https://github.com/NateScarlet/holiday-cn) | Yearly JSON data for public holidays in China. | The extension validates dates and the announcement link field, then applies the DeepSeek tariff schedule in Beijing time. Public holidays and weekends use off-peak rates, including weekend make-up workdays. |
+
+### What this adds for Pi-gui users
+
+- **Price usage with the official CNY rate card.** The ledger uses a separate rate card from the static `cost` fields in `models.json`. The four tested Flash configurations share the published Flash rates. Model changes apply to new requests, and existing entries use the rate version that corresponds to their recorded time.
+- **Verify rates at runtime.** Check manually in the panel or let the extension run its six-hour check. Conditional requests use `ETag`, and validation checks CNY units, all three usage buckets, and the full peak schedule. The rate cache tracks effective and verification times. When a new table lacks an effective date, the ledger flags usage that may be affected between checks.
+- **Put cost details and balance in one tab.** See the last request, thread total, current tariff, next transition, and the breakdown by model and token bucket. The extension uses Pi's model registry to look up existing credentials for the official balance API, coalesces refreshes after a batch of requests, and displays the account's original currency.
+
+Thanks to @minghinmatthewlam and the Pi-gui contributors for the desktop extension system and examples, @lroolle and the @dshworks contributors for publishing their per-request billing design, the Chord team at @earendil-works, and @NateScarlet and the `holiday-cn` contributors for maintaining the holiday data.
 
 ## Data, updates, and removal
 
